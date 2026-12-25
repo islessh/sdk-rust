@@ -1,6 +1,13 @@
 # isles
 
-Run commands and manage persistent Linux sandboxes from Rust 1.88+ on [Tokio](https://docs.rs/tokio). Install with `cargo add isles` and supply `ISLES_API_KEY` on the server. Keep organization credentials out of programs you distribute.
+Run commands and manage persistent Linux sandboxes from Rust 1.88+ on [Tokio](https://docs.rs/tokio).
+
+```sh
+cargo add isles
+cargo add tokio --features macros,rt-multi-thread
+```
+
+Supply `ISLES_API_KEY` on the server. Keep organization credentials out of programs you distribute.
 
 ```rust
 use isles::{Isles, isle, sh};
@@ -31,4 +38,4 @@ Use `sandbox.resize(2).await?` to resize a stopped sandbox. It stays stopped. To
 
 Choose size 1, 2, 4 or 8. Each unit provides 2 vCPUs and 4 GiB of memory. The default is 1, and 2 is recommended for coding agents: `client.sandbox("demo").size(2).await?`. Read the result from `sandbox.info().size` and `sandbox.state()`.
 
-[Documentation](https://docs.isles.sh) | [MIT](LICENSE)
+[Quickstart](https://docs.isles.sh/quickstart) | [Guides](https://docs.isles.sh) | [API reference](https://docs.rs/isles) | [MIT](LICENSE)
