@@ -1,0 +1,28 @@
+[package]
+name = "isles"
+description = "Rust SDK for isles sandboxes"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+readme = "README.md"
+homepage = "https://isles.sh"
+documentation = "https://docs.isles.sh"
+repository = "https://github.com/islessh/sdk-rust"
+keywords = ["sandbox", "isles", "microvm", "agents"]
+categories = ["api-bindings", "asynchronous"]
+include = ["src", "examples", "tests", "README.md", "LICENSE"]
+
+[dependencies]
+bytes = "1"
+futures-util = { version = "0.3", default-features = false, features = ["std", "sink"] }
+percent-encoding = "2"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "http2", "system-proxy"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["io-util", "macros", "rt", "sync", "time"] }
+tokio-tungstenite = { version = "0.28", default-features = false, features = ["handshake"] }
+
+[dev-dependencies]
+axum = { version = "0.8", features = ["ws"] }
+tokio = { version = "1", features = ["full"] }
